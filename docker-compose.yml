@@ -1,0 +1,30 @@
+# ============================================================================
+#  web-geddon - docker-compose
+#
+#  Build:   docker compose build
+#  Run TUI: docker compose run --rm webgeddon
+#  (loot is persisted to ./loot on the host)
+#
+#  USE ONLY against systems you own or are explicitly authorized to test.
+# ============================================================================
+services:
+  webgeddon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webgeddon:latest
+    container_name: webgeddon
+    # Interactive TUI needs a TTY + stdin
+    stdin_open: true
+    tty: true
+    # Persist results on the host
+    volumes:
+      - ./loot:/opt/webgeddon/webgeddon_loot
+      # Optional: drop request files / custom wordlists in ./work and reach them inside
+      - ./work:/opt/webgeddon/work
+    environment:
+      - WORDLIST_DIR=/usr/share/wordlists
+    # Container is a client scanner, not a server: no ports exposed.
+    # Give it host networking only if you must reach a target on your LAN:
+    #   network_mode: host     # (Linux hosts only; ignored on Docker Desktop)
+    restart: "no"

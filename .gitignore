@@ -1,0 +1,11 @@
+# scan results / loot
+loot/
+webgeddon_loot/
+work/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
